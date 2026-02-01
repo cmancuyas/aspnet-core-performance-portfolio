@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CWV Case Study – ASP.NET Core (Razor Pages)</title>
+
+  <style>
+    :root { --max: 980px; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      line-height: 1.5;
+      background: #ffffff;
+      color: #222;
+    }
+
+    header {
+      padding: 36px 16px;
+      border-bottom: 1px solid #eee;
+      background: #fafafa;
+    }
+
+    main {
+      padding: 24px 16px 56px;
+    }
+
+    footer {
+      border-top: 1px solid #eee;
+      padding: 18px 16px;
+      background: #fafafa;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin-top: 32px;
+      font-size: 20px;
+    }
+
+    h3 {
+      margin-top: 24px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    ul {
+      margin: 10px 0;
+      padding-left: 18px;
+    }
+
+    .meta {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      margin-right: 8px;
+      background: #fff;
+      color: #333;
+    }
+
+    .card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      margin-top: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      margin-top: 8px;
+    }
+
+    a {
+      color: #0b57d0;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Core Web Vitals Case Study (ASP.NET Core / Razor Pages)</h1>
+    <div class="meta">
+      <span class="tag">Lighthouse (Lab)</span>
+      <span class="tag">Mobile</span>
+      <span class="tag">Authenticated Dashboard</span>
+    </div>
+    <p class="small">
+      Before/after CWV optimization of a real ASP.NET Core Razor Pages application,
+      covering a public login page and a JS-heavy authenticated dashboard.
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h2>Scope & Setup</h2>
+    <ul>
+      <li><strong>Pages tested:</strong> Login, Dashboard</li>
+      <li><strong>Tool:</strong> Chrome Lighthouse (Navigation, Mobile)</li>
+      <li><strong>Environment:</strong> Localhost (authenticated pages; CrUX unavailable)</li>
+    </ul>
+
+    <h2>What I Changed</h2>
+    <div class="card">
+      <ul>
+        <li>
+          <strong>Login (LCP fix):</strong>
+          Optimized the LCP image by replacing an oversized logo with a properly sized asset
+          and ensuring correct image priority.
+        </li>
+        <li>
+          <strong>Dashboard (critical path reduction):</strong>
+          Slimmed the authenticated layout and moved DataTables-related CSS/JS
+          to per-page loading to reduce render-blocking overhead.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Results</h2>
+    <div class="card">
+      <ul>
+        <li>
+          <strong>Login:</strong>
+          LCP improved from ~10.4s to ~2.2s by directly addressing the LCP element.
+        </li>
+        <li>
+          <strong>Dashboard:</strong>
+          FCP and Speed Index improved; LCP remains influenced by JS/data-driven rendering,
+          which is typical for authenticated dashboards.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Full Lighthouse Reports</h2>
+    <div class="card">
+      <ul>
+        <li><a href="reports/login_before.html" target="_blank">Login – Before (HTML)</a></li>
+        <li><a href="reports/login_after.html" target="_blank">Login – After (HTML)</a></li>
+        <li><a href="reports/dashboard_before.html" target="_blank">Dashboard – Before (HTML)</a></li>
+        <li><a href="reports/dashboard_after.html" target="_blank">Dashboard – After (HTML)</a></li>
+      </ul>
+      <p class="small">Opens full Lighthouse reports for detailed metrics.</p>
+    </div>
+
+    <h2>Evidence (Screenshots)</h2>
+
+    <h3>Login</h3>
+    <div class="grid">
+      <div class="card">
+        <strong>Before</strong>
+        <p class="small">High LCP caused by oversized logo asset.</p>
+        <img src="assets/login-before.png" alt="Login page Lighthouse before" />
+      </div>
+      <div class="card">
+        <strong>After</strong>
+        <p class="small">LCP improved after optimizing the LCP image.</p>
+        <img src="assets/login-after.png" alt="Login page Lighthouse after" />
+      </div>
+    </div>
+
+    <h3>Dashboard</h3>
+    <div class="grid">
+      <div class="card">
+        <strong>Before</strong>
+        <p class="small">Render-blocking resources impacted CWV.</p>
+        <img src="assets/dashboard-before.png" alt="Dashboard Lighthouse before" />
+      </div>
+      <div class="card">
+        <strong>After</strong>
+        <p class="small">Improved initial render after layout and asset optimization.</p>
+        <img src="assets/dashboard-after.png" alt="Dashboard Lighthouse after" />
+      </div>
+    </div>
+
+    <h2>Notes</h2>
+    <div class="card">
+      <p class="small">
+        For authenticated dashboards, Lighthouse may classify a JS-rendered container
+        as the LCP element. Further improvement typically requires SSR, skeleton UI,
+        or delayed widget initialization.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Prepared by <strong>Christopher Mancuyas</strong> ·
+    <a href="https://github.com/cmancuyas/aspnet-core-performance-portfolio" target="_blank">GitHub Repository</a>
+  </div>
+</footer>
+
+</body>
+</html>
